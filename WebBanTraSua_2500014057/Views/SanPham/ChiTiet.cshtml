@@ -1,0 +1,14 @@
+﻿@model WebBanTraSua_2500014057.Models.SanPham
+    ViewBag.Title = "Chi tiết sản phẩm";
+}
+
+<h2>@Model.TenSP</h2>
+<p><strong>Giá tiền:</strong> @Model.GiaTien.ToString("N0") đ</p>
+<p><strong>Mô tả chi tiết:</strong></p>
+<p>@Model.MoTaChiTiet</p>
+
+<div style="margin-top:12px;">
+    @Html.ActionLink("Cho vào giỏ hàng", "Them", "GioHang", new { id = Model.MaSP }, new { @class = "btn btn-success" })
+    @Html.ActionLink("Xem giỏ hàng", "Index", "GioHang", null, new { @class = "btn btn-primary" })
+    @Html.ActionLink("Quay lại danh sách", "Index", "SanPham", null, new { @class = "btn btn-link" })
+</div>

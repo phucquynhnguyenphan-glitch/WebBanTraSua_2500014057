@@ -1,0 +1,51 @@
+﻿@model List<WebBanTraSua_2500014057.Models.GioHangItem>
+@{
+    ViewBag.Title = "Giỏ hàng";
+    decimal tongTien = ViewBag.TongTien ?? 0m;
+}
+
+<h2>Giỏ hàng</h2>
+
+<p>
+    @Html.ActionLink("Tiếp tục chọn sản phẩm", "Index", "SanPham")
+</p>
+
+@if (Model == null || Model.Count == 0)
+{
+    <p>Giỏ hàng đang trống.</p>
+}
+else
+{
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Sản phẩm</th>
+                <th>Số lượng</th>
+                <th>Giá tiền</th>
+                <th>Thành tiền</th>
+                <th>Gỡ bỏ</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.TenSP</td>
+                    <td>@item.SoLuong</td>
+                    <td>@item.GiaTien.ToString("N0") đ</td>
+                    <td>@item.ThanhTien.ToString("N0") đ</td>
+                    <td>
+                        @Html.ActionLink("Gỡ bỏ", "Xoa", new { id = item.MaSP })
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <h4><strong>Tổng tiền giỏ hàng: @tongTien.ToString("N0") đ</strong></h4>
+
+    using (Html.BeginForm("ThanhToan", "GioHang", FormMethod.Post))
+    {
+        <button type="submit" class="btn btn-success">Thanh toán</button>
+    }
+}

@@ -1,0 +1,37 @@
+﻿@{
+    ViewBag.Title = "Đăng nhập - Quản lý Tiệm Trà Sữa";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewBag.Title</title>
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body style="background:#f8f9fa;">
+    <div style="max-width:360px; margin:90px auto; background:#fff; border-radius:6px; box-shadow:0 2px 12px rgba(0,0,0,0.12); overflow:hidden;">
+        <div style="background:#13854e; color:#fff; text-align:center; padding:18px; font-size:24px; font-weight:600;">
+            Đăng Nhập Hệ Thống
+        </div>
+        <div style="padding:22px;">
+            @using (Html.BeginForm("Login", "Account", FormMethod.Post))
+            {
+                <div class="mb-3">
+                    <label>Tên đăng nhập</label>
+                    <input type="text" name="tenDangNhap" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label>Mật khẩu</label>
+                    <input type="password" name="matKhau" class="form-control" required />
+                </div>
+                <button type="submit" class="btn w-100" style="background:#13854e; color:#fff; font-weight:600;">Đăng Nhập</button>
+            }
+            @if (ViewBag.Error != null)
+            {
+                <p class="text-danger mt-2 mb-0">@ViewBag.Error</p>
+            }
+        </div>
+    </div>
+</body>
+</html>
